@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour mon amour ❤️</title>
+    <style>
+        :root {
+            --pink-bg: #fce4ec;
+            --dark-pink: #d81b60;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            background: linear-gradient(180deg, #ffc1e3 0%, #fce4ec 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.15);
+            width: 85%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Animation de l'arbre */
+        .tree-container {
+            height: 200px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .trunk {
+            width: 8px;
+            height: 80px;
+            background: #5d4037;
+            margin: 0 auto;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            animation: growTrunk 1.5s ease-out;
+        }
+
+        @keyframes growTrunk {
+            from { height: 0; }
+            to { height: 80px; }
+        }
+
+        .hearts-layer {
+            position: relative;
+            top: 20px;
+            font-size: 28px;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: pop 0.6s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes pop {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Style du texte */
+        h1 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .timer {
+            font-size: 1.1rem;
+            color: var(--dark-pink);
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 50px;
+            line-height: 1.4;
+        }
+
+        .typing-text {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+            border-right: 2px solid var(--dark-pink);
+            white-space: pre-wrap;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="tree-container">
+            <div class="hearts-layer" id="hearts"></div>
+            <div class="trunk"></div>
+        </div>
+
+        <h1>Pour l'amour de ma vie :</h1>
+        
+        <div class="timer" id="timer">Calcul de notre bonheur...</div>
+
+        <div id="typing-container">
+            <span class="typing-text" id="phrase"></span>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. TA DATE DE RENCONTRE ---
+        // Remplace (Année, Mois-1, Jour)
+        // Note: Janvier = 0, Février = 1, Mars = 2, etc.
+        const startDate = new Date(2025, 1, 14, 0, 0, 0); 
+
+        // --- 2. APPARITION DES COEURS ---
+        const heartContainer = document.getElementById('hearts');
+        const heartIcons = ['❤️', '💖', '💗', '💓', '❤️', '💕', '✨'];
+        
+        for (let i = 0; i < 18; i++) {
+            let span = document.createElement('span');
+            span.className = 'heart';
+            span.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            span.style.animationDelay = (0.6 + (i * 0.12)) + 's';
+            heartContainer.appendChild(span);
+        }
+
+        // --- 3. LE COMPTEUR ---
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `Mon amour pour toi a commencé il y a...<br> 
+                ${d} jours, ${h}h ${m}m ${s}s`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- 4. LE MESSAGE EN FRANÇAIS (Effet machine à écrire) ---
+        const text = "Si je devais choisir un seul endroit au monde,\nce serait à tes côtés.\n\nPlus le temps passe,\nplus je t'aime. ❤️";
+        let index = 0;
+        
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("phrase").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 60); // Vitesse d'écriture
+            } else {
+                document.getElementById("phrase").style.borderRight = "none";
+            }
+        }
+        
+        // Déclenche l'écriture après 2 secondes (pendant que l'arbre pousse)
+        setTimeout(typeWriter, 2000); 
+    </script>
+</body>
+</html>
